@@ -190,9 +190,8 @@ Crime Track is a web-based criminal records management system for police station
 | Figure 5.7 | Add Criminal Form |
 | Figure 5.8 | Emotion Detection (Fun Game) |
 | Figure 5.9 | Station Dashboard for a Station Admin |
-| Figure 5.10 | Station Dashboard for an Officer |
-| Figure 5.11 | Station User Management |
-| Figure 5.12 | Station Dashboard and User Management on a Phone |
+| Figure 5.10 | Station User Management |
+| Figure 5.11 | Station Dashboard and User Management on a Phone |
 
 ## List of Tables
 
@@ -796,24 +795,20 @@ Officers can upload a photo to search by face, or combine filters for name/NID, 
 
 The station dashboard shows where the station's cases stand in the lifecycle (Wanted → Arrested → Under trial → Convicted → Released, plus Absconding), key metrics, the monthly trend, the most common crimes and recently added records.
 
-![Figure 5.10: Station Dashboard for an Officer](images/14-officer-dashboard.png)
+An officer (user role) of the same station sees the same dashboard and statistics, but the officer's menu only has Dashboard, Criminal Search and Fun Game, and the "Add criminal" button is hidden, because officers can search and view records but cannot add them.
 
-<div align="center"><b>Figure 5.10: Station Dashboard for an Officer</b></div>
+![Figure 5.10: Station User Management](images/11-user-management.png)
 
-Figure 5.9 shows the dashboard of a station admin and Figure 5.10 shows the same page for an officer (user role) of the same station. Both see the same station statistics, but the officer's menu only has Dashboard, Criminal Search and Fun Game, and the "Add criminal" button is hidden, because officers can search and view records but cannot add them.
+<div align="center"><b>Figure 5.10: Station User Management</b></div>
 
-![Figure 5.11: Station User Management](images/11-user-management.png)
-
-<div align="center"><b>Figure 5.11: Station User Management</b></div>
-
-The station admin adds officers to the station and can deactivate or reactivate them. A new officer gets the user role and immediately sees the dashboard shown in Figure 5.10 after logging in.
+The station admin adds officers to the station and can deactivate or reactivate them. A new officer gets the user role and immediately sees the station dashboard (Figure 5.9, without the admin-only options) after logging in.
 
 <table><tr>
 <td><img src="images/12-station-dashboard-mobile.png" alt="Station dashboard on a phone" width="300"></td>
 <td><img src="images/13-user-management-mobile.png" alt="User management on a phone" width="300"></td>
 </tr></table>
 
-<div align="center"><b>Figure 5.12: Station Dashboard and User Management on a Phone</b></div>
+<div align="center"><b>Figure 5.11: Station Dashboard and User Management on a Phone</b></div>
 
 ### 5.3.2 Comparison between Existing System and Proposed System
 
