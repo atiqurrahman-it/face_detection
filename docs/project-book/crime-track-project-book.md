@@ -1,8 +1,7 @@
 <!--
   Crime Track — Project Book (initial draft)
   Format follows the reference report "Design and Development of Civic Engagement System".
-  Fill in every [PLACEHOLDER] before submission. Editable diagrams: ./diagrams/*.drawio
-  (open them at https://app.diagrams.net/). Screenshots: ./images/
+  Fill in every [PLACEHOLDER] before submission. Screenshots: ./images/, diagrams: ./diagrams/
 -->
 
 <div align="center">
@@ -190,9 +189,10 @@ Crime Track is a web-based criminal records management system for police station
 | Figure 5.6 | Criminal Search (Search by Photo and Filters) |
 | Figure 5.7 | Add Criminal Form |
 | Figure 5.8 | Emotion Detection (Fun Game) |
-| Figure 5.9 | Station Dashboard |
-| Figure 5.10 | Station User Management |
-| Figure 5.11 | Station Dashboard and User Management on a Phone |
+| Figure 5.9 | Station Dashboard for a Station Admin |
+| Figure 5.10 | Station Dashboard for an Officer |
+| Figure 5.11 | Station User Management |
+| Figure 5.12 | Station Dashboard and User Management on a Phone |
 
 ## List of Tables
 
@@ -553,7 +553,6 @@ The workflow diagram shows the sequence of steps a user goes through in the syst
 
 <div align="center"><b>Figure 4.1: Workflow Diagram</b></div>
 
-> Editable source: [`diagrams/workflow.drawio`](diagrams/workflow.drawio) (open at https://app.diagrams.net/).
 
 ## 4.6 Use Case Diagram
 
@@ -563,7 +562,6 @@ A Use Case Diagram is a UML diagram that shows the interaction between actors an
 
 <div align="center"><b>Figure 4.2: Use Case Diagram</b></div>
 
-> Editable source: [`diagrams/use-case.drawio`](diagrams/use-case.drawio)
 
 ## 4.7 Data Flow Diagram
 
@@ -577,7 +575,6 @@ The Level 0 DFD (context diagram) shows the whole system as a single process wit
 
 <div align="center"><b>Figure 4.3: Level 0 DFD</b></div>
 
-> Editable source: [`diagrams/dfd-level-0.drawio`](diagrams/dfd-level-0.drawio)
 
 ### 4.7.2 Level 1 DFD
 
@@ -587,7 +584,6 @@ The Level 1 DFD breaks the system into its six main processes: Authentication, S
 
 <div align="center"><b>Figure 4.4: Level 1 DFD</b></div>
 
-> Editable source: [`diagrams/dfd-level-1.drawio`](diagrams/dfd-level-1.drawio)
 
 ## 4.8 Entity Relationship Diagram (E-R)
 
@@ -602,7 +598,6 @@ An E-R diagram shows the entities of the system, their attributes and the relati
 
 <div align="center"><b>Figure 4.5: E-R Diagram of Crime Track</b></div>
 
-> Editable source: [`diagrams/er-diagram.drawio`](diagrams/er-diagram.drawio)
 
 ## 4.9 Required Tools
 
@@ -795,22 +790,30 @@ Officers can upload a photo to search by face, or combine filters for name/NID, 
 
 <div align="center"><b>Figure 5.8: Emotion Detection (Fun Game)</b></div>
 
-![Figure 5.9: Station Dashboard](images/09-station-dashboard.png)
+![Figure 5.9: Station Dashboard for a Station Admin](images/09-station-dashboard.png)
 
-<div align="center"><b>Figure 5.9: Station Dashboard</b></div>
+<div align="center"><b>Figure 5.9: Station Dashboard for a Station Admin</b></div>
 
 The station dashboard shows where the station's cases stand in the lifecycle (Wanted → Arrested → Under trial → Convicted → Released, plus Absconding), key metrics, the monthly trend, the most common crimes and recently added records.
 
-![Figure 5.10: Station User Management](images/11-user-management.png)
+![Figure 5.10: Station Dashboard for an Officer](images/14-officer-dashboard.png)
 
-<div align="center"><b>Figure 5.10: Station User Management</b></div>
+<div align="center"><b>Figure 5.10: Station Dashboard for an Officer</b></div>
+
+Figure 5.9 shows the dashboard of a station admin and Figure 5.10 shows the same page for an officer (user role) of the same station. Both see the same station statistics, but the officer's menu only has Dashboard, Criminal Search and Fun Game, and the "Add criminal" button is hidden, because officers can search and view records but cannot add them.
+
+![Figure 5.11: Station User Management](images/11-user-management.png)
+
+<div align="center"><b>Figure 5.11: Station User Management</b></div>
+
+The station admin adds officers to the station and can deactivate or reactivate them. A new officer gets the user role and immediately sees the dashboard shown in Figure 5.10 after logging in.
 
 <table><tr>
 <td><img src="images/12-station-dashboard-mobile.png" alt="Station dashboard on a phone" width="300"></td>
 <td><img src="images/13-user-management-mobile.png" alt="User management on a phone" width="300"></td>
 </tr></table>
 
-<div align="center"><b>Figure 5.11: Station Dashboard and User Management on a Phone</b></div>
+<div align="center"><b>Figure 5.12: Station Dashboard and User Management on a Phone</b></div>
 
 ### 5.3.2 Comparison between Existing System and Proposed System
 
