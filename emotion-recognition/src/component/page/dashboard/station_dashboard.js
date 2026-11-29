@@ -81,8 +81,7 @@ function CaseLifecycle({ byStatus, total }) {
   );
 }
 
-function Hero({ user, stats }) {
-  const station = stats?.station;
+function Hero({ user, station, stats }) {
   const isAdmin = user.role === "admin";
 
   return (
@@ -218,13 +217,22 @@ function RecentRecords({ rows }) {
 export default function StationDashboard() {
   const { user, token } = useAuth();
   const [stats, setStats] = useState(null);
+  const [station, setStation] = useState(null);
   const [error, setError] = useState(null);
 
   useEffect(() => {
     apiFetch("/dashboard/station-stats", { token })
       .then(setStats)
-      .catch((err) => setError(err.message));
+      .catch((err) => setError(`Station stats could not be loaded: ${err.message}`));
   }, [token]);
+
+  // Loaded on its own so the station name still shows if the stats request fails.
+  useEffect(() => {
+    if (!user.station_id) return;
+    apiFetch(`/stations/${user.station_id}`, { token })
+      .then(setStation)
+      .catch(() => {});
+  }, [token, user.station_id]);
 
   const trend = stats?.criminal_trend.map((row) => ({ label: formatMonth(row.period), values: row })) ?? [];
   const total = stats?.total_criminals ?? 0;
@@ -239,7 +247,7 @@ export default function StationDashboard() {
           </p>
         )}
 
-        <Hero user={user} stats={stats} />
+        <Hero user={user} station={station ?? stats?.station} stats={stats} />
 
         <Card>
           <div className="grid grid-cols-2 gap-y-5 lg:grid-cols-4 lg:divide-x lg:divide-slate-200 dark:lg:divide-slate-800">

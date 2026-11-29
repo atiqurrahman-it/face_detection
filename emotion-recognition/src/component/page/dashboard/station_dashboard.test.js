@@ -37,8 +37,12 @@ const stats = {
   ],
 };
 
+const station = { ...stats.station, criminal_count: 4 };
+
 beforeEach(() => {
-  global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => stats });
+  global.fetch = jest.fn((url) =>
+    Promise.resolve({ ok: true, json: async () => (url.includes("/stations/") ? station : stats) })
+  );
 });
 
 test("renders inside AdminLayout with its sidebar navigation and a greeting", async () => {
@@ -54,7 +58,7 @@ test("shows station stats, case lifecycle and recent records from the API", asyn
   renderWithAuth({ role: "user", name: "Officer One", username: "officer1", station_id: 1 });
 
   expect(await screen.findByText("Karim Mia")).toBeInTheDocument();
-  expect(global.fetch.mock.calls[0][0]).toMatch(/\/dashboard\/station-stats$/);
+  expect(global.fetch.mock.calls.some(([url]) => /\/dashboard\/station-stats$/.test(url))).toBe(true);
   expect(screen.getByText("75% of all records")).toBeInTheDocument();
   expect(screen.getByRole("img", { name: /wanted 3, arrested 1/i })).toBeInTheDocument();
   expect(screen.getByText("Robbery")).toBeInTheDocument();
@@ -79,4 +83,16 @@ test("station admin sees the User Management link, station user does not", async
   renderWithAuth({ role: "user", name: "Officer One", username: "officer1", station_id: 1 });
   expect(screen.queryByRole("link", { name: /user management/i })).not.toBeInTheDocument();
   await screen.findByText("Karim Mia");
+});
+
+test("shows the station name even when the stats request fails", async () => {
+  global.fetch = jest.fn((url) =>
+    url.includes("/stations/")
+      ? Promise.resolve({ ok: true, json: async () => station })
+      : Promise.resolve({ ok: false, status: 404, json: async () => ({ detail: "Not Found" }) })
+  );
+  renderWithAuth({ role: "admin", name: "Admin One", username: "dhk01admin", station_id: 1 });
+
+  expect(await screen.findByRole("heading", { name: "Gulshan Thana" })).toBeInTheDocument();
+  expect(await screen.findByRole("alert")).toHaveTextContent(/station stats could not be loaded/i);
 });
