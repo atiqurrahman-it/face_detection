@@ -53,7 +53,7 @@ function CaseLifecycle({ byStatus, total }) {
       <div
         role="img"
         aria-label={`Case status: ${summary}`}
-        className="flex h-3 w-full overflow-hidden rounded-full bg-white/10"
+        className="flex h-3 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10"
       >
         {total > 0 &&
           order.map((s) =>
@@ -67,13 +67,13 @@ function CaseLifecycle({ byStatus, total }) {
         {order.map((s, i) => (
           <li
             key={s}
-            className={s === OFF_TRACK ? "lg:border-l lg:border-white/15 lg:pl-4" : ""}
+            className={s === OFF_TRACK ? "lg:border-l lg:border-slate-200 lg:pl-4 dark:lg:border-white/15" : ""}
           >
-            <div className="flex items-center gap-2 whitespace-nowrap text-xs text-slate-400">
+            <div className="flex items-center gap-2 whitespace-nowrap text-xs text-slate-500 dark:text-slate-400">
               <span className={`h-2 w-2 rounded-full ${STATUS_BAR[s]}`} />
               {s === OFF_TRACK ? s : `${i + 1}. ${s}`}
             </div>
-            <p className="mt-1 text-xl font-semibold tabular-nums text-white sm:text-2xl">{counts[s] ?? 0}</p>
+            <p className="mt-1 text-xl font-semibold tabular-nums text-slate-900 sm:text-2xl dark:text-white">{counts[s] ?? 0}</p>
           </li>
         ))}
       </ol>
@@ -85,26 +85,26 @@ function Hero({ user, station, stats }) {
   const isAdmin = user.role === "admin";
 
   return (
-    <section className="relative overflow-hidden rounded-2xl bg-slate-900 p-5 text-white shadow-lg ring-1 ring-slate-800 sm:p-8 dark:bg-gradient-to-br dark:from-slate-900 dark:to-blue-950">
+    <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-white to-blue-50 p-5 text-slate-900 shadow-sm ring-1 ring-slate-200 sm:p-8 dark:from-slate-900 dark:to-blue-950 dark:text-white dark:shadow-lg dark:ring-slate-800">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-blue-500/20 blur-3xl"
+        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-blue-400/15 blur-3xl dark:bg-blue-500/20"
       />
       <div className="relative">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
           <div className="min-w-0">
-            <p className="truncate text-sm text-slate-400">
+            <p className="truncate text-sm text-slate-500 dark:text-slate-400">
               {greeting()}, {user.name || user.username}
             </p>
             <h2 className="mt-2 break-words text-2xl font-bold capitalize tracking-tight sm:text-3xl lg:text-4xl">
               {station ? station.name : "Your station"}
             </h2>
             {station && (
-              <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-300">
+              <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600 dark:text-slate-300">
                 <span>
                   {station.thana}, {station.district}, {station.division}
                 </span>
-                <span className="rounded-md bg-white/10 px-2 py-0.5 font-medium text-slate-200 ring-1 ring-white/15">
+                <span className="rounded-md bg-slate-100 px-2 py-0.5 font-medium text-slate-700 ring-1 ring-slate-200 dark:bg-white/10 dark:text-slate-200 dark:ring-white/15">
                   {station.code}
                 </span>
               </p>
@@ -114,7 +114,7 @@ function Hero({ user, station, stats }) {
           <div className="flex w-full flex-col gap-3 min-[400px]:flex-row sm:w-auto lg:shrink-0">
             <Link
               to="/station/criminals"
-              className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-white/10 px-4 py-2 text-sm font-semibold text-white ring-1 ring-white/20 transition-colors hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+              className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-white px-4 py-2 text-sm font-semibold text-slate-700 ring-1 ring-slate-300 transition-colors hover:bg-slate-50 focus:outline-none dark:bg-white/10 dark:text-white dark:ring-white/20 dark:hover:bg-white/15 focus-visible:ring-2 focus-visible:ring-blue-400"
             >
               <SearchIcon className="h-4 w-4" />
               Search records
@@ -132,7 +132,7 @@ function Hero({ user, station, stats }) {
         </div>
 
         <div className="mt-6 sm:mt-8">
-          <h3 className="mb-3 text-sm font-medium text-slate-300">Where this station's cases stand</h3>
+          <h3 className="mb-3 text-sm font-medium text-slate-600 dark:text-slate-300">Where this station's cases stand</h3>
           <CaseLifecycle byStatus={stats?.by_status ?? []} total={stats?.total_criminals ?? 0} />
         </div>
       </div>
