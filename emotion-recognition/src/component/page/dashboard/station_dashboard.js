@@ -69,11 +69,11 @@ function CaseLifecycle({ byStatus, total }) {
             key={s}
             className={s === OFF_TRACK ? "lg:border-l lg:border-white/15 lg:pl-4" : ""}
           >
-            <div className="flex items-center gap-2 text-xs text-slate-400">
+            <div className="flex items-center gap-2 whitespace-nowrap text-xs text-slate-400">
               <span className={`h-2 w-2 rounded-full ${STATUS_BAR[s]}`} />
               {s === OFF_TRACK ? s : `${i + 1}. ${s}`}
             </div>
-            <p className="mt-1 text-2xl font-semibold tabular-nums text-white">{counts[s] ?? 0}</p>
+            <p className="mt-1 text-xl font-semibold tabular-nums text-white sm:text-2xl">{counts[s] ?? 0}</p>
           </li>
         ))}
       </ol>
@@ -93,10 +93,10 @@ function Hero({ user, station, stats }) {
       <div className="relative">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
           <div className="min-w-0">
-            <p className="text-sm text-slate-400">
+            <p className="truncate text-sm text-slate-400">
               {greeting()}, {user.name || user.username}
             </p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+            <h2 className="mt-2 break-words text-2xl font-bold capitalize tracking-tight sm:text-3xl lg:text-4xl">
               {station ? station.name : "Your station"}
             </h2>
             {station && (
@@ -111,10 +111,10 @@ function Hero({ user, station, stats }) {
             )}
           </div>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex w-full flex-col gap-3 min-[400px]:flex-row sm:w-auto lg:shrink-0">
             <Link
               to="/station/criminals"
-              className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-2 text-sm font-semibold text-white ring-1 ring-white/20 transition-colors hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+              className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-white/10 px-4 py-2 text-sm font-semibold text-white ring-1 ring-white/20 transition-colors hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
             >
               <SearchIcon className="h-4 w-4" />
               Search records
@@ -122,7 +122,7 @@ function Hero({ user, station, stats }) {
             {isAdmin && (
               <Link
                 to="/station/criminals/new"
-                className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-emerald-500/30 transition-colors hover:bg-emerald-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+                className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-emerald-500/30 transition-colors hover:bg-emerald-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
               >
                 <PlusIcon className="h-4 w-4" />
                 Add criminal
@@ -131,7 +131,7 @@ function Hero({ user, station, stats }) {
           </div>
         </div>
 
-        <div className="mt-8">
+        <div className="mt-6 sm:mt-8">
           <h3 className="mb-3 text-sm font-medium text-slate-300">Where this station's cases stand</h3>
           <CaseLifecycle byStatus={stats?.by_status ?? []} total={stats?.total_criminals ?? 0} />
         </div>
@@ -142,9 +142,9 @@ function Hero({ user, station, stats }) {
 
 function Metric({ label, value, hint }) {
   return (
-    <div className="px-4 py-1 first:pl-0">
+    <div className="min-w-0 py-1 lg:px-6 lg:first:pl-0">
       <p className="text-sm font-medium text-slate-500 dark:text-slate-400">{label}</p>
-      <p className="mt-1 text-3xl font-bold tabular-nums text-slate-900 dark:text-white">{value}</p>
+      <p className="mt-1 text-2xl font-bold tabular-nums text-slate-900 sm:text-3xl dark:text-white">{value}</p>
       {hint && <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{hint}</p>}
     </div>
   );
@@ -186,7 +186,7 @@ function RecentRecords({ rows }) {
   return (
     <ul className="-my-3 divide-y divide-slate-100 dark:divide-slate-800">
       {rows.map((row) => (
-        <li key={row.id} className="flex items-center gap-4 py-3">
+        <li key={row.id} className="flex items-center gap-3 py-3 sm:gap-4">
           {row.photo_url ? (
             <ApiImage
               path={row.photo_url}
@@ -206,7 +206,7 @@ function RecentRecords({ rows }) {
           </div>
           <div className="flex shrink-0 flex-col items-end gap-1">
             <StatusBadge status={row.status} />
-            <span className="text-xs text-slate-400">{formatDate(row.created_at)}</span>
+            <span className="hidden text-xs text-slate-400 min-[400px]:inline">{formatDate(row.created_at)}</span>
           </div>
         </li>
       ))}
@@ -250,7 +250,7 @@ export default function StationDashboard() {
         <Hero user={user} station={station ?? stats?.station} stats={stats} />
 
         <Card>
-          <div className="grid grid-cols-2 gap-y-5 lg:grid-cols-4 lg:divide-x lg:divide-slate-200 dark:lg:divide-slate-800">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-x-0 lg:divide-x lg:divide-slate-200 dark:lg:divide-slate-800">
             <Metric label="Total records" value={total} />
             <Metric
               label="Still wanted"
@@ -274,7 +274,7 @@ export default function StationDashboard() {
         </div>
 
         <Card>
-          <div className="mb-4 flex items-center justify-between gap-3">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Recently added</h2>
             <Link
               to="/station/criminals"

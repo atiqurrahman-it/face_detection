@@ -133,11 +133,11 @@ export default function UserManagement() {
       header: "Name",
       render: (row) => (
         <div>
-          <p className="font-medium text-slate-900 dark:text-white">
+          <p className="break-words font-medium text-slate-900 dark:text-white">
             {row.name}
             {row.id === user.id && <span className="ml-2 text-xs font-normal text-slate-400">(you)</span>}
           </p>
-          <p className="text-xs text-slate-400">{row.username}</p>
+          <p className="break-all text-xs text-slate-400">{row.username}</p>
         </div>
       ),
     },
@@ -175,14 +175,14 @@ export default function UserManagement() {
         )}
 
         <Card>
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Station users</h2>
               <p className="text-sm text-slate-500 dark:text-slate-400">
                 {users.length} total, {activeCount} active
               </p>
             </div>
-            <Button type="button" onClick={openModal}>
+            <Button type="button" onClick={openModal} className="w-full sm:w-auto">
               + Add User
             </Button>
           </div>
@@ -253,7 +253,7 @@ export default function UserManagement() {
           {pendingAction?.user.username})?{" "}
           {isDeactivate ? "They will no longer be able to log in." : "They will be able to log in again."}
         </p>
-        <div className="mt-6 flex justify-end gap-3">
+        <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
           <Button type="button" variant="secondary" onClick={() => setPendingAction(null)} disabled={updating}>
             Cancel
           </Button>
