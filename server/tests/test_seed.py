@@ -28,7 +28,7 @@ def test_seed_default_super_admin_creates_superadmin(db_session):
     assert user.username == "superadmin"
     assert user.role == Role.SUPER_ADMIN
     assert user.station_id is None
-    assert verify_password("atik@120", user.password_hash)
+    assert verify_password("admin@123", user.password_hash)
 
 
 def test_seed_default_super_admin_does_not_create_a_second_super_admin(db_session):

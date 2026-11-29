@@ -29,7 +29,7 @@ def create_super_admin(db: Session, username: str, password: str, name: str = "S
 # DEFAULT_SUPER_ADMIN_PASSWORD is for local development only. A deployed server
 # (APP_ENV=production) must set the SUPER_ADMIN_PASSWORD secret instead.
 DEFAULT_SUPER_ADMIN_USERNAME = "superadmin"
-DEFAULT_SUPER_ADMIN_PASSWORD = "atik@120"
+DEFAULT_SUPER_ADMIN_PASSWORD = "admin@123"
 DEFAULT_SUPER_ADMIN_NAME = "Super Admin"
 
 
