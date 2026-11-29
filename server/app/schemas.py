@@ -212,6 +212,47 @@ class MonthlyTrendOut(BaseModel):
     count: int
 
 
+class StatusCountOut(BaseModel):
+    status: str
+    count: int
+
+
+class CrimeTypeCountOut(BaseModel):
+    crime_type: str
+    count: int
+
+
+class StationSummaryOut(BaseModel):
+    id: int
+    name: str
+    code: str
+    division: str
+    district: str
+    thana: str
+
+
+class RecentCriminalOut(BaseModel):
+    id: int
+    criminal_code: str
+    full_name: str
+    crime_type: str
+    status: str
+    created_at: Optional[datetime] = None
+    photo_url: Optional[str] = None
+
+
+class StationDashboardStatsOut(BaseModel):
+    station: StationSummaryOut
+    total_criminals: int
+    wanted: int
+    repeat_offenders: int
+    officers: int
+    by_status: List[StatusCountOut]
+    top_crime_types: List[CrimeTypeCountOut]
+    criminal_trend: List[MonthlyTrendOut]
+    recent_criminals: List[RecentCriminalOut]
+
+
 class DashboardStatsOut(BaseModel):
     total_stations: int
     total_criminals: int
