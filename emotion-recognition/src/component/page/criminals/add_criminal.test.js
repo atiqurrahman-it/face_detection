@@ -31,12 +31,20 @@ function mockCriminalsApi({ stations = [], stationById = {}, createResult = null
     requests.push({ url, method, body: options.body });
 
     if (parsed.pathname === "/stations") {
+      // Mirror the backend: filter by division/district and paginate.
+      const division = parsed.searchParams.get("division");
+      const district = parsed.searchParams.get("district");
+      const page = Number(parsed.searchParams.get("page") || 1);
+      const limit = Number(parsed.searchParams.get("limit") || 20);
+      const matching = stations.filter(
+        (s) => (!division || s.division === division) && (!district || s.district === district)
+      );
       return {
         ok: true,
         json: async () => ({
           success: true,
-          data: stations,
-          pagination: { total: stations.length, page: 1, limit: 100, totalPages: 1 },
+          data: matching.slice((page - 1) * limit, page * limit),
+          pagination: { total: matching.length, page, limit, totalPages: Math.max(1, Math.ceil(matching.length / limit)) },
         }),
       };
     }
@@ -60,6 +68,10 @@ function mockCriminalsApi({ stations = [], stationById = {}, createResult = null
   });
 
   return requests;
+}
+
+async function waitForStationsLoaded() {
+  await waitFor(() => expect(screen.queryByText("Loading stations…")).not.toBeInTheDocument());
 }
 
 function pngFile(name = "front.jpg") {
@@ -100,9 +112,55 @@ test("super admin picks a station via cascading division and district selects", 
   fireEvent.mouseDown(screen.getByRole("option", { name: "Chattogram" }));
 
   expect(stationField).not.toBeDisabled();
+  await waitForStationsLoaded();
   fireEvent.click(stationField);
   expect(screen.getByRole("option", { name: "Kotwali Thana (CTG-01)" })).toBeInTheDocument();
   expect(screen.queryByRole("option", { name: "Dhanmondi Thana (DHK-01)" })).not.toBeInTheDocument();
+});
+
+test("asks the backend only for the chosen district's stations, across every result page", async () => {
+  const naogaonStations = Array.from({ length: 105 }, (_, i) => ({
+    id: i + 1,
+    name: `Naogaon Station ${i + 1}`,
+    division: "Rajshahi",
+    district: "Naogaon",
+    code: `NAO-${i + 1}`,
+  }));
+  const requests = mockCriminalsApi({ stations: naogaonStations });
+
+  renderWithAuth({ role: "super_admin", username: "root", station_id: null });
+
+  fireEvent.click(await screen.findByLabelText("Division"));
+  fireEvent.mouseDown(screen.getByRole("option", { name: "Rajshahi" }));
+  fireEvent.click(screen.getByLabelText("District"));
+  fireEvent.mouseDown(screen.getByRole("option", { name: "Naogaon" }));
+  await waitForStationsLoaded();
+
+  const stationUrls = requests.map((r) => new URL(r.url, "http://localhost")).filter((u) => u.pathname === "/stations");
+  expect(stationUrls.length).toBe(2);
+  stationUrls.forEach((u) => {
+    expect(u.searchParams.get("division")).toBe("Rajshahi");
+    expect(u.searchParams.get("district")).toBe("Naogaon");
+  });
+
+  fireEvent.click(screen.getByLabelText("Station"));
+  expect(screen.getByRole("option", { name: "Naogaon Station 105 (NAO-105)" })).toBeInTheDocument();
+});
+
+test("tells the super admin when the chosen district has no station yet", async () => {
+  mockCriminalsApi({
+    stations: [{ id: 1, name: "Dhanmondi Thana", division: "Dhaka", district: "Dhaka", code: "DHK-01" }],
+  });
+
+  renderWithAuth({ role: "super_admin", username: "root", station_id: null });
+
+  fireEvent.click(await screen.findByLabelText("Division"));
+  fireEvent.mouseDown(screen.getByRole("option", { name: "Rajshahi" }));
+  fireEvent.click(screen.getByLabelText("District"));
+  fireEvent.mouseDown(screen.getByRole("option", { name: "Naogaon" }));
+
+  expect(await screen.findByText(/No station in Naogaon yet/)).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Create a station" })).toHaveAttribute("href", "/admin/stations/new");
 });
 
 test("blocks submission without a front photo", async () => {

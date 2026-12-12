@@ -78,12 +78,20 @@ function mockCriminalsApi({ criminals = [], stations = [], photoMatches = null }
     const parsed = new URL(url, "http://localhost");
 
     if (parsed.pathname === "/stations") {
+      // Mirror the backend: filter by division/district and paginate.
+      const division = parsed.searchParams.get("division");
+      const district = parsed.searchParams.get("district");
+      const page = Number(parsed.searchParams.get("page") || 1);
+      const limit = Number(parsed.searchParams.get("limit") || 20);
+      const matching = stations.filter(
+        (s) => (!division || s.division === division) && (!district || s.district === district)
+      );
       return {
         ok: true,
         json: async () => ({
           success: true,
-          data: stations,
-          pagination: { total: stations.length, page: 1, limit: 100, totalPages: 1 },
+          data: matching.slice((page - 1) * limit, page * limit),
+          pagination: { total: matching.length, page, limit, totalPages: Math.max(1, Math.ceil(matching.length / limit)) },
         }),
       };
     }
@@ -216,6 +224,7 @@ test("super admin can filter by station", async () => {
   fireEvent.click(screen.getByLabelText("District"));
   fireEvent.mouseDown(screen.getByRole("option", { name: "Dhaka" }));
 
+  await waitFor(() => expect(screen.queryByText("Loading stations…")).not.toBeInTheDocument());
   fireEvent.click(stationField);
   fireEvent.mouseDown(screen.getByRole("option", { name: "Gulshan Thana (DHK-02)" }));
 

@@ -16,6 +16,8 @@ import FormField from "../../common/FormField";
 import Modal from "../../common/Modal";
 import Pagination from "../../common/Pagination";
 import SearchableSelect from "../../common/SearchableSelect";
+import StationAvailabilityHint from "../../common/StationAvailabilityHint";
+import useDistrictStations from "../../../hooks/useDistrictStations";
 import StatusBadge from "../../common/StatusBadge";
 import { EyeIcon, PencilIcon, TrashIcon, UserCircleIcon } from "../../common/icons";
 import { EditCriminalModal, ViewCriminalModal } from "./criminal_modals";
@@ -66,7 +68,6 @@ export default function CriminalSearch() {
   const [viewCriminal, setViewCriminal] = useState(null);
   const [editCriminal, setEditCriminal] = useState(null);
 
-  const [stations, setStations] = useState([]);
   const [filterQ, setFilterQ] = useState("");
   const [filterStatus, setFilterStatus] = useState("");
   const [filterCrimeType, setFilterCrimeType] = useState("");
@@ -92,24 +93,15 @@ export default function CriminalSearch() {
 
   const stationLabel = useCallback((s) => `${s.name} (${s.code})`, []);
   const filterDistrictOptions = useMemo(() => districtsFor(filterDivision), [filterDivision]);
-  const filterStationOptions = useMemo(
-    () =>
-      stations.filter(
-        (s) => (!filterDivision || s.division === filterDivision) && (!filterDistrict || s.district === filterDistrict)
-      ),
-    [stations, filterDivision, filterDistrict]
-  );
+  const {
+    stations: filterStationOptions,
+    loading: stationsLoading,
+    error: stationsError,
+  } = useDistrictStations(token, filterDivision, filterDistrict, isSuperAdmin);
   const stationsByLabel = useMemo(
     () => Object.fromEntries(filterStationOptions.map((s) => [stationLabel(s), s.id])),
     [filterStationOptions, stationLabel]
   );
-
-  useEffect(() => {
-    if (!isSuperAdmin) return;
-    apiFetch("/stations?limit=100", { token })
-      .then((response) => setStations(response.data))
-      .catch(() => {});
-  }, [token, isSuperAdmin]);
 
   const fetchCriminals = useCallback(() => {
     const params = new URLSearchParams();
@@ -504,6 +496,13 @@ export default function CriminalSearch() {
                       disabled={!filterDistrict}
                       placeholder="All stations"
                       className={inputClasses}
+                    />
+                    <StationAvailabilityHint
+                      district={filterDistrict}
+                      loading={stationsLoading}
+                      error={stationsError}
+                      count={filterStationOptions.length}
+                      canCreate={isSuperAdmin}
                     />
                   </FormField>
                 </>

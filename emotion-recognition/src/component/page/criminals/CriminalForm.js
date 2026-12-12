@@ -8,6 +8,8 @@ import Button from "../../common/Button";
 import Card from "../../common/Card";
 import FormField from "../../common/FormField";
 import SearchableSelect from "../../common/SearchableSelect";
+import StationAvailabilityHint from "../../common/StationAvailabilityHint";
+import useDistrictStations from "../../../hooks/useDistrictStations";
 
 const GENDER_OPTIONS = ["Male", "Female", "Other"];
 
@@ -69,7 +71,6 @@ export default function CriminalForm({ lockedStationId = null, onSuccess, onCanc
   const effectiveLockedStationId = hasExplicitLock ? lockedStationId : isImplicitlyLockedToOwnStation ? user.station_id : null;
   const isLocked = effectiveLockedStationId != null;
 
-  const [stations, setStations] = useState([]);
   const [lockedStation, setLockedStation] = useState(null);
   const [form, setForm] = useState(emptyForm);
   const [frontPhoto, setFrontPhoto] = useState(null);
@@ -81,24 +82,15 @@ export default function CriminalForm({ lockedStationId = null, onSuccess, onCanc
 
   const stationLabel = (s) => `${s.name} (${s.code})`;
   const districtOptions = useMemo(() => districtsFor(form.division), [form.division]);
-  const stationOptions = useMemo(
-    () =>
-      stations.filter(
-        (s) => (!form.division || s.division === form.division) && (!form.district || s.district === form.district)
-      ),
-    [stations, form.division, form.district]
-  );
+  const {
+    stations: stationOptions,
+    loading: stationsLoading,
+    error: stationsError,
+  } = useDistrictStations(token, form.division, form.district, isSuperAdmin && !isLocked);
   const stationsByLabel = useMemo(
     () => Object.fromEntries(stationOptions.map((s) => [stationLabel(s), s.id])),
     [stationOptions]
   );
-
-  useEffect(() => {
-    if (!isSuperAdmin || isLocked) return;
-    apiFetch("/stations?limit=100", { token })
-      .then((response) => setStations(response.data))
-      .catch(() => {});
-  }, [token, isSuperAdmin, isLocked]);
 
   useEffect(() => {
     if (!hasExplicitLock) {
@@ -243,6 +235,13 @@ export default function CriminalForm({ lockedStationId = null, onSuccess, onCanc
                   disabled={!form.district}
                   placeholder="Select station"
                   className={inputClasses}
+                />
+                <StationAvailabilityHint
+                  district={form.district}
+                  loading={stationsLoading}
+                  error={stationsError}
+                  count={stationOptions.length}
+                  canCreate={isSuperAdmin}
                 />
               </FormField>
             </>
