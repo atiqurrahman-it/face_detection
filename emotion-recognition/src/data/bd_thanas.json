@@ -15,7 +15,6 @@
       "Bakerganj",
       "Banaripara",
       "Bandar (Barishal)",
-      "Barisal Sadar",
       "Gournadi",
       "Hizla",
       "Kawnia",
@@ -26,7 +25,7 @@
     ],
     "Bhola": [
       "Bhola Sadar",
-      "Borhan Sddin",
+      "Burhanuddin",
       "Charfesson",
       "Doulatkhan",
       "Lalmohan",
@@ -34,7 +33,7 @@
       "Tazumuddin"
     ],
     "Jhalokati": [
-      "Jhalakathi Sadar",
+      "Jhalokati Sadar",
       "Kathalia",
       "Nalchity",
       "Rajapur"
@@ -97,6 +96,7 @@
       "Bandar (Chattogram)",
       "Banshkhali",
       "Bayazid Bostami",
+      "Bhujpur",
       "Boalkhali",
       "Chandanaish",
       "Chandgaon",
@@ -106,6 +106,7 @@
       "Fatikchhari",
       "Halishahar",
       "Hathazari",
+      "Jorarganj",
       "Karnaphuli",
       "Khulshi",
       "Kotwali (Chattogram)",
@@ -128,12 +129,14 @@
       "Eidgaon",
       "Kutubdia",
       "Maheshkhali",
+      "Matamuhuri",
       "Pekua",
       "Ramu",
       "Teknaf",
       "Ukhia"
     ],
     "Cumilla": [
+      "Bangra Bazar",
       "Barura",
       "Brahmanpara",
       "Burichang",
@@ -172,6 +175,7 @@
       "Ramgarh"
     ],
     "Lakshmipur": [
+      "Chandraganj",
       "Kamalnagar",
       "Lakshmipur Sadar",
       "Raipur",
@@ -187,7 +191,8 @@
       "Noakhali Sadar",
       "Senbagh",
       "Sonaimuri",
-      "Subarnachar"
+      "Subarnachar",
+      "Sudharam"
     ],
     "Rangamati": [
       "Baghaichhari",
@@ -206,6 +211,7 @@
     "Dhaka": [
       "Adabor",
       "Airport",
+      "Ashulia",
       "Badda",
       "Banani",
       "Bangshal",
@@ -250,6 +256,7 @@
       "Shahjahanpur",
       "Sher e Bangla Nagar",
       "Shyampur",
+      "South Keraniganj",
       "Sutrapur",
       "Tejgaon",
       "Tejgaon Industrial",
@@ -280,6 +287,7 @@
       "Kaliganj",
       "Kapasia",
       "Kashimpur",
+      "Konabari",
       "Pubail",
       "Sreepur",
       "Tongi East",
@@ -316,7 +324,7 @@
     ],
     "Manikganj": [
       "Doulatpur",
-      "Gior",
+      "Ghior",
       "Harirampur",
       "Manikganj Sadar",
       "Saturia",
@@ -325,7 +333,7 @@
     ],
     "Munshiganj": [
       "Gajaria",
-      "Louhajanj",
+      "Lohajang",
       "Munshiganj Sadar",
       "Sirajdikhan",
       "Sreenagar",
@@ -334,8 +342,10 @@
     "Narayanganj": [
       "Araihazar",
       "Bandar",
+      "Fatullah",
       "Narayanganj Sadar",
       "Rupganj",
+      "Siddhirganj",
       "Sonargaon"
     ],
     "Narsingdi": [
@@ -398,7 +408,7 @@
       "Abhaynagar",
       "Bagherpara",
       "Chougachha",
-      "Jessore Sadar",
+      "Jashore Sadar",
       "Jhikargacha",
       "Keshabpur",
       "Manirampur",
@@ -486,6 +496,7 @@
       "Muktagacha",
       "Mymensingh Sadar",
       "Nandail",
+      "Pagla",
       "Phulpur",
       "Tarakanda",
       "Trishal"
@@ -513,12 +524,13 @@
   "Rajshahi": {
     "Bogura": [
       "Adamdighi",
-      "Bogra Sadar",
+      "Bogura Sadar",
       "Dhunot",
       "Dupchanchia",
       "Gabtali",
       "Kahaloo",
-      "Nondigram",
+      "Mokamtola",
+      "Nandigram",
       "Shajahanpur",
       "Shariakandi",
       "Sherpur",
@@ -655,7 +667,7 @@
       "Jaldhaka",
       "Kishorganj",
       "Nilphamari Sadar",
-      "Syedpur"
+      "Saidpur"
     ],
     "Panchagarh": [
       "Atwari",
@@ -682,9 +694,11 @@
     ],
     "Thakurgaon": [
       "Baliadangi",
+      "Bhulli",
       "Haripur",
       "Pirganj",
       "Ranisankail",
+      "Ruhia",
       "Thakurgaon Sadar"
     ]
   },
@@ -697,7 +711,8 @@
       "Habiganj Sadar",
       "Lakhai",
       "Madhabpur",
-      "Nabiganj"
+      "Nabiganj",
+      "Shayestaganj"
     ],
     "Moulvibazar": [
       "Barlekha",
@@ -718,7 +733,7 @@
       "Jamalganj",
       "Madhyanagar",
       "Shalla",
-      "South Sunamganj",
+      "Shantiganj",
       "Sunamganj Sadar",
       "Tahirpur"
     ],
@@ -740,7 +755,6 @@
       "Osmaninagar",
       "Shah Poran",
       "South Surma",
-      "Sylhet Sadar",
       "Zakiganj"
     ]
   }
